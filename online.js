@@ -2,7 +2,7 @@
 // Everything passes through a small Firebase database. Dice and answers are encrypted between the host and the one player they belong to.
 (function () {
 'use strict';
-const DB = '', SITE = 'https://smoothvisuals.github.io/last-round/'; // the database and the public page; empty until they exist
+const DB = 'https://the-last-round-f7283-default-rtdb.firebaseio.com', SITE = 'https://smoothvisuals.github.io/last-round/'; // the database and the public page
 const { Game, B, N } = Rules, $ = id => document.getElementById(id), here = /^(localhost|127\.0\.0\.1)$/.test(location.hostname), db = (here && new URLSearchParams(location.search).get('db')) || DB;
 const now = () => performance.now(), sleep = t => new Promise(r => setTimeout(r, t)), pad = (n, k) => String(n).padStart(k, '0'), hex = n => [...crypto.getRandomValues(new Uint8Array(n))].map(b => pad(b.toString(16), 2)).join('');
 const LETTERS = 'BCDFGHJKLMNPQRSTVWXZ', CHARS = ['wick', 'brine', 'pendle', 'trill'], LOST = 20000, clean = s => String(s || '').normalize().replace(/[^\p{L}\p{N} .'-]/gu, '').trim().slice(0, 14) || 'Stranger';
